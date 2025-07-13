@@ -538,6 +538,7 @@
                 <!--this comment only for testing netlify form deployment - no other uses for this comment-->
                 <div class="bg-gray-50 p-8 rounded-2xl">
                     <form class="space-y-6" name="contact" method="POST" data-netlify="true">
+                        <input type="hidden" name="form-name" value="contact" />
                         <input type="hidden" name="contact-us" value="contact" />
                         <div class="grid md:grid-cols-2 gap-6">
                             <div>
@@ -848,7 +849,7 @@
             
             if (form) {
                 form.addEventListener('submit', function(e) {
-                    e.preventDefault();
+                    // e.preventDefault(); // REMOVE or COMMENT THIS OUT for Netlify
                     const submitButton = this.querySelector('button[type="submit"]');
                     const originalText = submitButton.textContent;
                     
