@@ -612,30 +612,25 @@
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
+                const submitButton = submitBtn;
+                const originalText = submitButton.textContent;
+
+                submitButton.disabled = true;
+                submitButton.textContent = 'Submitting...';
 
                 const formData = new FormData(form);
-                const data = {};
+                const urlEncodedData = new URLSearchParams(formData).toString();
 
-                for (let [key, value] of formData.entries()) {
-                    if (data[key]) {
-                        if (Array.isArray(data[key])) {
-                            data[key].push(value);
-                        } else {
-                            data[key] = [data[key], value];
-                        }
-                    } else {
-                        data[key] = value;
-                    }
-                }
-
-                submitBtn.textContent = 'Submitting...';
-                submitBtn.disabled = true;
-                setTimeout(() => {
-                    submitBtn.textContent = 'Inquiry Submitted!';
-                    submitBtn.classList.remove('bg-primary', 'hover:bg-blue-600');
-                    submitBtn.classList.add('bg-green-600');
-
-                    setTimeout(() => {
+                fetch('/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: urlEncodedData
+                })
+                .then(response => {
+                    if (response.ok || response.status === 302) {
+                        // Show your custom thank you message
                         form.innerHTML = `
 <div class="text-center py-12">
 <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -650,8 +645,14 @@ Return to Home
 </a>
 </div>
 `;
-                    }, 2000);
-                }, 1500);
+                    } else {
+                        throw new Error('Form submission failed');
+                    }
+                })
+                .catch(error => {
+                    submitButton.textContent = 'Something went wrong. Try again.';
+                    submitButton.disabled = false;
+                });
             });
         });
     </script>
