@@ -239,15 +239,15 @@
             
             <div class="flex justify-center mb-12">
                 <div class="flex flex-wrap md:flex-nowrap bg-gray-100 rounded-full p-1 gap-1 md:gap-0">
-                    <button class="px-6 py-2 rounded-full bg-primary text-white transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto">All Projects</button>
-                    <button class="px-6 py-2 rounded-full text-gray-600 hover:text-primary transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto">Web Apps</button>
-                    <button class="px-6 py-2 rounded-full text-gray-600 hover:text-primary transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto">Mobile</button>
-                    <button class="px-6 py-2 rounded-full text-gray-600 hover:text-primary transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto">E-commerce</button>
+                    <button class="filter-btn px-6 py-2 rounded-full bg-primary text-white transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto" data-filter="all">All Projects</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-gray-600 hover:text-primary transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto" data-filter="web">Web Apps</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-gray-600 hover:text-primary transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto" data-filter="mobile">Mobile</button>
+                    <button class="filter-btn px-6 py-2 rounded-full text-gray-600 hover:text-primary transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto" data-filter="ecommerce">E-commerce</button>
                 </div>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="portfolio-item group relative overflow-hidden rounded-2xl">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="ecommerce">
                     <img src="https://readdy.ai/api/search-image?query=modern%20e-commerce%20website%20interface%20design%2C%20clean%20layout%2C%20product%20showcase%2C%20shopping%20cart%2C%20mobile%20responsive%20design%2C%20professional%20web%20development%20project%2C%20minimalist%20aesthetic%2C%20user-friendly%20navigation&width=400&height=300&seq=port001&orientation=landscape" 
                          alt="E-commerce Platform" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
@@ -261,7 +261,7 @@
                     </div>
                 </div>
 
-                <div class="portfolio-item group relative overflow-hidden rounded-2xl">
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="mobile">
                     <img src="https://readdy.ai/api/search-image?query=mobile%20banking%20app%20interface%2C%20financial%20dashboard%2C%20clean%20UI%20design%2C%20modern%20mobile%20application%2C%20secure%20banking%20features%2C%20professional%20fintech%20design%2C%20user-friendly%20mobile%20interface&width=400&height=300&seq=port002&orientation=landscape" 
                          alt="Banking Mobile App" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
@@ -275,7 +275,7 @@
                     </div>
                 </div>
 
-                <div class="portfolio-item group relative overflow-hidden rounded-2xl">
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="web">
                     <img src="https://readdy.ai/api/search-image?query=corporate%20website%20design%2C%20business%20landing%20page%2C%20professional%20company%20website%2C%20modern%20web%20design%2C%20clean%20corporate%20identity%2C%20responsive%20business%20website%2C%20professional%20web%20development&width=400&height=300&seq=port003&orientation=landscape" 
                          alt="Corporate Website" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
@@ -289,7 +289,7 @@
                     </div>
                 </div>
 
-                <div class="portfolio-item group relative overflow-hidden rounded-2xl">
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="mobile">
                     <img src="https://readdy.ai/api/search-image?query=fitness%20tracking%20mobile%20app%2C%20health%20dashboard%2C%20workout%20interface%2C%20modern%20fitness%20app%20design%2C%20activity%20tracking%2C%20wellness%20application%2C%20clean%20mobile%20UI%20design&width=400&height=300&seq=port004&orientation=landscape" 
                          alt="Fitness Tracking App" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
@@ -303,7 +303,7 @@
                     </div>
                 </div>
 
-                <div class="portfolio-item group relative overflow-hidden rounded-2xl">
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="web">
                     <img src="https://readdy.ai/api/search-image?query=real%20estate%20platform%20website%2C%20property%20listing%20interface%2C%20modern%20real%20estate%20web%20design%2C%20property%20search%20functionality%2C%20professional%20real%20estate%20website%2C%20clean%20property%20showcase&width=400&height=300&seq=port005&orientation=landscape" 
                          alt="Real Estate Platform" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
@@ -317,7 +317,7 @@
                     </div>
                 </div>
 
-                <div class="portfolio-item group relative overflow-hidden rounded-2xl">
+                <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="mobile">
                     <img src="https://readdy.ai/api/search-image?query=food%20delivery%20app%20interface%2C%20restaurant%20ordering%20system%2C%20mobile%20food%20app%20design%2C%20delivery%20tracking%2C%20modern%20food%20service%20app%2C%20clean%20mobile%20interface%20design&width=400&height=300&seq=port006&orientation=landscape" 
                          alt="Food Delivery App" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
@@ -781,19 +781,49 @@
 
     <script id="portfolio-filter">
         document.addEventListener('DOMContentLoaded', function() {
-            const filterButtons = document.querySelectorAll('.flex.bg-gray-100 button');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            
+            function filterPortfolio(category) {
+                portfolioItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    
+                    if (category === 'all' || itemCategory === category) {
+                        item.style.display = 'block';
+                        item.style.animation = 'fadeIn 0.5s ease-in-out';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+            
+            function updateActiveButton(activeButton) {
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-white');
+                    btn.classList.add('text-gray-600');
+                });
+                
+                activeButton.classList.add('bg-primary', 'text-white');
+                activeButton.classList.remove('text-gray-600');
+            }
             
             filterButtons.forEach(button => {
                 button.addEventListener('click', function() {
-                    filterButtons.forEach(btn => {
-                        btn.classList.remove('bg-primary', 'text-white');
-                        btn.classList.add('text-gray-600');
-                    });
-                    
-                    this.classList.add('bg-primary', 'text-white');
-                    this.classList.remove('text-gray-600');
+                    const category = this.getAttribute('data-filter');
+                    filterPortfolio(category);
+                    updateActiveButton(this);
                 });
             });
+            
+            // Add fadeIn animation to CSS
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(20px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
         });
     </script>
 
