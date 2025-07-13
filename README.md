@@ -25,7 +25,7 @@ CodeBrix is a professional website template for digital agencies, freelancers, o
 ## 📁 Folder Structure
 ```
 CodeBrix/
-├── asstes/       wd           # Images and assets
+├── asstes/                  # Images and assets
 │   └── ...
 ├── index.html               # Main landing page
 ├── project.html             # Project inquiry form page
