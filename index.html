@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevCraft - Modern Development Agency</title>
+    <title>CodeBrix - Modern Development Agency</title>
     <script src="https://cdn.tailwindcss.com/3.4.16"></script>
     <script>
         tailwind.config = {
@@ -79,7 +79,7 @@
     <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-6 py-4">
             <div class="flex items-center justify-between">
-                <div class="font-['Pacifico'] text-2xl text-primary">DevCraft</div>
+                <div class="font-['Pacifico'] text-2xl text-primary">CodeBrix</div>
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#home" class="text-gray-700 hover:text-primary transition-colors">Home</a>
                     <a href="#services" class="text-gray-700 hover:text-primary transition-colors">Services</a>
@@ -354,7 +354,7 @@
                              alt="Mohamed Zaidi" class="w-12 h-12 rounded-full object-cover object-top">
                         <div>
                             <p class="text-gray-600 mb-3">
-                                "DevCraft transformed our digital presence completely. Their attention to detail 
+                                "CodeBrix transformed our digital presence completely. Their attention to detail 
                                 and technical expertise exceeded our expectations."
                             </p>
                             <div class="font-semibold text-gray-900">Mohamed Zaidi</div>
@@ -368,7 +368,7 @@
                              alt="Mohamed Zaidi" class="w-12 h-12 rounded-full object-cover object-top">
                         <div>
                             <p class="text-gray-600 mb-3">
-                                "Working with DevCraft was a game-changer. They delivered our mobile app 
+                                "Working with CodeBrix was a game-changer. They delivered our mobile app 
                                 on time and within budget, with exceptional quality."
                             </p>
                             <div class="font-semibold text-gray-900">Mohamed Zaidi</div>
@@ -588,8 +588,8 @@
                             <input type="checkbox" id="policy-agree" name="policy-agree" required class="custom-checkbox mr-3 mt-1">
                             <label for="policy-agree" class="text-sm text-gray-700 select-none">
                                 I have read and agree to the 
-                                <a href="#" id="privacy-link" class="text-primary hover:underline">Privacy Policy</a> and 
-                                <a href="#" id="terms-link" class="text-primary hover:underline">Terms of Service</a>.
+                                <a href="#" class="privacy-link text-primary hover:underline">Privacy Policy</a> and 
+                                <a href="#" class="terms-link text-primary hover:underline">Terms of Service</a>.
                             </label>
                         </div>
 
@@ -606,7 +606,7 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
                 <div>
-                    <div class="font-['Pacifico'] text-2xl text-primary mb-4">DevCraft</div>
+                    <div class="font-['Pacifico'] text-2xl text-primary mb-4">CodeBrix</div>
                     <p class="text-gray-300 mb-6">
                         Crafting digital excellence through innovative development solutions and cutting-edge design.
                     </p>
@@ -661,11 +661,11 @@
             <div class="border-t border-gray-700 pt-8">
                 <div class="flex flex-col md:flex-row justify-between items-center">
                     <p class="text-gray-300 text-sm">
-                        &copy 2025 DevCraft. All rights reserved.
+                        &copy 2025 CodeBrix. All rights reserved.
                     </p>
                     <div class="flex space-x-6 mt-4 md:mt-0">
-                        <a href="#" id="privacy-link" class="text-gray-300 hover:text-white transition-colors text-sm">Privacy Policy</a>
-                        <a href="#" id="terms-link" class="text-gray-300 hover:text-white transition-colors text-sm">Terms of Service</a>
+                        <a href="#" class="privacy-link text-gray-300 hover:text-white transition-colors text-sm">Privacy Policy</a>
+                        <a href="#" class="terms-link text-gray-300 hover:text-white transition-colors text-sm">Terms of Service</a>
                         <a href="#" id="cookie-link" class="text-gray-300 hover:text-white transition-colors text-sm">Cookie Policy</a>
                     </div>
                 </div>
@@ -699,11 +699,11 @@
         <button id="close-terms-modal" class="absolute top-4 right-4 text-gray-400 hover:text-primary text-2xl font-bold">&times;</button>
         <h2 class="text-2xl font-bold mb-4 text-primary">Terms of Service</h2>
         <div class="text-gray-700 text-sm max-h-96 overflow-y-auto">
-          <p>By using DevCraft, you agree to the following terms and conditions. Please read them carefully.</p>
+          <p>By using CodeBrix, you agree to the following terms and conditions. Please read them carefully.</p>
           <ul class="list-disc pl-5 my-4">
             <li><strong>User Responsibilities:</strong> You agree to provide accurate information and use this website only for lawful purposes. You must not attempt to disrupt or misuse our services.</li>
-            <li><strong>Intellectual Property:</strong> All content, branding, and design on this site are the property of DevCraft. You may not copy, reproduce, or distribute our content without permission.</li>
-            <li><strong>Limitation of Liability:</strong> While we strive to provide accurate and secure services, DevCraft is not liable for any indirect damages or losses resulting from your use of this site, except in cases of proven negligence or data breach on our part.</li>
+            <li><strong>Intellectual Property:</strong> All content, branding, and design on this site are the property of CodeBrix. You may not copy, reproduce, or distribute our content without permission.</li>
+            <li><strong>Limitation of Liability:</strong> While we strive to provide accurate and secure services, CodeBrix is not liable for any indirect damages or losses resulting from your use of this site, except in cases of proven negligence or data breach on our part.</li>
             <li><strong>Communication:</strong> By submitting your information, you consent to us contacting you regarding your project or inquiry. We will not send you marketing emails without your explicit consent.</li>
             <li><strong>Changes to Terms:</strong> We may update these terms from time to time. Significant changes will be communicated on this site. Continued use of the site means you accept the updated terms.</li>
             <li><strong>Acceptance:</strong> By using this website, you acknowledge that you have read, understood, and agree to these terms of service.</li>
@@ -870,13 +870,15 @@
 
     <script>
         // Privacy Policy Modal Logic
-        const privacyLink = document.getElementById('privacy-link');
+        const privacyLinks = document.querySelectorAll('.privacy-link');
         const privacyModal = document.getElementById('privacy-modal');
         const closePrivacyModal = document.getElementById('close-privacy-modal');
 
-        privacyLink.addEventListener('click', function(e) {
-          e.preventDefault();
-          privacyModal.classList.remove('hidden');
+        privacyLinks.forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            privacyModal.classList.remove('hidden');
+          });
         });
         closePrivacyModal.addEventListener('click', function() {
           privacyModal.classList.add('hidden');
@@ -888,13 +890,15 @@
         });
 
         // Terms of Service Modal Logic
-        const termsLink = document.getElementById('terms-link');
+        const termsLinks = document.querySelectorAll('.terms-link');
         const termsModal = document.getElementById('terms-modal');
         const closeTermsModal = document.getElementById('close-terms-modal');
 
-        termsLink.addEventListener('click', function(e) {
-          e.preventDefault();
-          termsModal.classList.remove('hidden');
+        termsLinks.forEach(link => {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            termsModal.classList.remove('hidden');
+          });
         });
         closeTermsModal.addEventListener('click', function() {
           termsModal.classList.add('hidden');

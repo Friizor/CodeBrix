@@ -1,9 +1,9 @@
-# DevCraft
+# CodeBrix
 
 A modern, responsive web agency landing page and project inquiry form.
 
 ## 🚀 Project Overview
-DevCraft is a professional website template for digital agencies, freelancers, or tech startups. It features a beautiful landing page, a multi-step project inquiry form, and clear, user-friendly legal modals (Privacy Policy, Terms of Service, Cookie Policy).
+CodeBrix is a professional website template for digital agencies, freelancers, or tech startups. It features a beautiful landing page, a multi-step project inquiry form, and clear, user-friendly legal modals (Privacy Policy, Terms of Service, Cookie Policy).
 
 ## ✨ Features
 - Modern, mobile-first responsive design
@@ -24,7 +24,7 @@ DevCraft is a professional website template for digital agencies, freelancers, o
 
 ## 📁 Folder Structure
 ```
-DevCraft/
+CodeBrix/
 ├── asstes/                  # Images and assets
 │   └── ...
 ├── index.html               # Main landing page
