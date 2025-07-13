@@ -53,6 +53,18 @@
             background: white;
             cursor: pointer;
             position: relative;
+            touch-action: manipulation;
+        }
+        @media (max-width: 640px) {
+            .custom-checkbox {
+                width: 28px;
+                height: 28px;
+            }
+            .custom-checkbox + span,
+            .custom-checkbox + label,
+            .text-sm.text-gray-700.select-none {
+                font-size: 1rem;
+            }
         }
 
         .custom-checkbox:checked {
@@ -211,145 +223,60 @@
                     <div class="progress-step inactive" id="step-2">2</div>
                     <div class="progress-line" id="line-2"></div>
                     <div class="progress-step inactive" id="step-3">3</div>
-                    <div class="progress-line" id="line-3"></div>
-                    <div class="progress-step inactive" id="step-4">4</div>
                 </div>
                 <div class="flex justify-center mt-4">
                     <div class="text-center">
-                        <div class="text-sm font-medium text-primary" id="step-label">Service Selection</div>
-                        <div class="text-xs text-gray-500" id="step-description">Choose your required services</div>
+                        <div class="text-sm font-medium text-primary" id="step-label">Project Details</div>
+                        <div class="text-xs text-gray-500" id="step-description">Tell us about your project</div>
                     </div>
                 </div>
             </div>
 
             <form class="space-y-8" id="project-form">
+                <!-- Step 1: Project Details -->
                 <div class="form-section" id="section-1">
                     <div class="bg-white rounded-2xl shadow-lg p-8">
-                        <h2 class="text-2xl font-semibold text-gray-900 mb-6">Service Selection</h2>
-                        <p class="text-gray-600 mb-8">Select the services you need for your project. You can choose
-                            multiple options.</p>
-
-                        <div class="grid md:grid-cols-3 gap-6">
-                            <div class="service-card border-2 border-gray-200 rounded-xl p-6"
-                                data-service="web-development">
-                                <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
-                                    <i class="ri-code-s-slash-line text-2xl text-primary"></i>
-                                </div>
-                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Web Development</h3>
-                                <p class="text-gray-600 text-sm mb-4">Custom websites and web applications built with
-                                    modern technologies.</p>
-                                <div class="flex items-center">
-                                    <input type="checkbox" name="services" value="web-development"
-                                        class="custom-checkbox mr-3">
-                                    <span class="text-sm font-medium text-gray-700">Select this service</span>
-                                </div>
-                            </div>
-
-                            <div class="service-card border-2 border-gray-200 rounded-xl p-6"
-                                data-service="mobile-development">
-                                <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
-                                    <i class="ri-smartphone-line text-2xl text-purple-600"></i>
-                                </div>
-                                <h3 class="text-lg font-semibold text-gray-900 mb-2">Mobile Development</h3>
-                                <p class="text-gray-600 text-sm mb-4">Native and cross-platform mobile applications for
-                                    iOS and Android.</p>
-                                <div class="flex items-center">
-                                    <input type="checkbox" name="services" value="mobile-development"
-                                        class="custom-checkbox mr-3">
-                                    <span class="text-sm font-medium text-gray-700">Select this service</span>
-                                </div>
-                            </div>
-
-                            <div class="service-card border-2 border-gray-200 rounded-xl p-6"
-                                data-service="ui-ux-design">
-                                <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mb-4">
-                                    <i class="ri-palette-line text-2xl text-green-600"></i>
-                                </div>
-                                <h3 class="text-lg font-semibold text-gray-900 mb-2">UI/UX Design</h3>
-                                <p class="text-gray-600 text-sm mb-4">User-centered design that combines aesthetics with
-                                    functionality.</p>
-                                <div class="flex items-center">
-                                    <input type="checkbox" name="services" value="ui-ux-design"
-                                        class="custom-checkbox mr-3">
-                                    <span class="text-sm font-medium text-gray-700">Select this service</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-section hidden" id="section-2">
-                    <div class="bg-white rounded-2xl shadow-lg p-8">
                         <h2 class="text-2xl font-semibold text-gray-900 mb-6">Project Details</h2>
-
                         <div class="space-y-6">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Project Name *</label>
                                 <input type="text" name="project-name" required
                                     class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
                             </div>
-
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Project Type *</label>
-                                <div class="relative">
-                                    <button type="button"
-                                        class="project-type-select w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm text-left bg-white flex items-center justify-between">
-                                        <span>Select project type</span>
-                                        <div class="w-4 h-4 flex items-center justify-center">
-                                            <i class="ri-arrow-down-s-line"></i>
-                                        </div>
-                                    </button>
-                                    <input type="hidden" name="project-type" required>
-                                </div>
+                                <select name="project-type" required class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm bg-white appearance-none">
+                                    <option value="">Select project type</option>
+                                    <option value="e-commerce">E-commerce Website</option>
+                                    <option value="corporate">Corporate Website</option>
+                                    <option value="web-application">Web Application</option>
+                                    <option value="mobile-app">Mobile App</option>
+                                    <option value="landing-page">Landing Page</option>
+                                    <option value="portfolio">Portfolio Website</option>
+                                    <option value="blog-cms">Blog/CMS</option>
+                                    <option value="custom-software">Custom Software</option>
+                                </select>
                             </div>
-
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Budget Range *</label>
-                                <div class="space-y-3">
-                                    <div class="flex items-center">
-                                        <input type="radio" name="budget" value="5000-15000" class="custom-radio mr-3">
-                                        <span class="text-sm text-gray-700">$5,000 - $15,000</span>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <input type="radio" name="budget" value="15000-35000" class="custom-radio mr-3">
-                                        <span class="text-sm text-gray-700">$15,000 - $35,000</span>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <input type="radio" name="budget" value="35000-75000" class="custom-radio mr-3">
-                                        <span class="text-sm text-gray-700">$35,000 - $75,000</span>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <input type="radio" name="budget" value="75000+" class="custom-radio mr-3">
-                                        <span class="text-sm text-gray-700">$75,000+</span>
-                                    </div>
-                                </div>
-                            </div>
-
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Start
-                                        Date</label>
-                                    <input type="date" name="start-date"
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Start Date *</label>
+                                    <input type="date" name="start-date" required
                                         class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Project Duration</label>
-                                    <div class="relative">
-                                        <button type="button"
-                                            class="duration-select w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm text-left bg-white flex items-center justify-between">
-                                            <span>Select duration</span>
-                                            <div class="w-4 h-4 flex items-center justify-center">
-                                                <i class="ri-arrow-down-s-line"></i>
-                                            </div>
-                                        </button>
-                                        <input type="hidden" name="duration">
-                                    </div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Project Duration *</label>
+                                    <select name="duration" required class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm bg-white appearance-none">
+                                        <option value="">Select duration</option>
+                                        <option value="1-2 months">1-2 months</option>
+                                        <option value="3-4 months">3-4 months</option>
+                                        <option value="5-6 months">5-6 months</option>
+                                        <option value="6+ months">6+ months</option>
+                                        <option value="not-sure">Not sure yet</option>
+                                    </select>
                                 </div>
                             </div>
-
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Project Description
-                                    *</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Project Description *</label>
                                 <textarea name="description" rows="4" required
                                     placeholder="Please describe your project, goals, target audience, and any specific requirements..."
                                     class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm resize-none"></textarea>
@@ -357,8 +284,8 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="form-section hidden" id="section-3">
+                <!-- Step 2: Scope & Requirements -->
+                <div class="form-section hidden" id="section-2">
                     <div class="bg-white rounded-2xl shadow-lg p-8">
                         <h2 class="text-2xl font-semibold text-gray-900 mb-6">Project Scope & Requirements</h2>
                         <div class="space-y-8">
@@ -406,7 +333,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div>
                                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Platform Preferences</h3>
                                 <div class="grid md:grid-cols-2 gap-4">
@@ -432,7 +358,6 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Technical
                                     Requirements</label>
@@ -443,8 +368,8 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="form-section hidden" id="section-4">
+                <!-- Step 3: Contact Information -->
+                <div class="form-section hidden" id="section-3">
                     <div class="bg-white rounded-2xl shadow-lg p-8">
                         <h2 class="text-2xl font-semibold text-gray-900 mb-6">Contact Information</h2>
                         <div class="space-y-6">
@@ -460,7 +385,6 @@
                                         class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
                                 </div>
                             </div>
-
                             <div class="grid md:grid-cols-2 gap-6">
                                 <div>
                                     <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
@@ -468,18 +392,16 @@
                                         class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                                    <input type="tel" name="phone"
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                    <input type="tel" name="phone" required
                                         class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
                                 </div>
                             </div>
-
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
                                 <input type="text" name="company"
                                     class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
                             </div>
-
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-4">Preferred Communication
                                     Method</label>
@@ -501,27 +423,21 @@
                                     </div>
                                 </div>
                             </div>
-
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Best Time to Contact</label>
-                                <div class="relative">
-                                    <button type="button"
-                                        class="time-select w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm text-left bg-white flex items-center justify-between">
-                                        <span>Select preferred time</span>
-                                        <div class="w-4 h-4 flex items-center justify-center">
-                                            <i class="ri-arrow-down-s-line"></i>
-                                        </div>
-                                    </button>
-                                    <input type="hidden" name="contact-time">
-                                </div>
+                                <select name="contact-time" class="w-full px-4 py-3 border border-gray-200 !rounded-button focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm bg-white appearance-none">
+                                    <option value="morning">Morning (9 AM - 12 PM)</option>
+                                    <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+                                    <option value="evening">Evening (5 PM - 8 PM)</option>
+                                    <option value="anytime" selected>Anytime</option>
+                                </select>
                             </div>
-
                             <div class="border-t border-gray-200 pt-6">
                                 <div class="flex items-start">
                                     <input type="checkbox" name="terms" required class="custom-checkbox mr-3 mt-1">
                                     <div class="text-sm text-gray-600">
-                                        <p>I agree to the <a href="#" class="text-primary hover:underline">Terms of
-                                                Service</a> and <a href="#" class="text-primary hover:underline">Privacy
+                                        <p>I agree to the <a href="#" class="text-primary hover:underline terms-link">Terms of
+                                                Service</a> and <a href="#" class="text-primary hover:underline privacy-link">Privacy
                                                 Policy</a>. I understand that CodeBrix will use the information provided
                                             to prepare a project proposal and may contact me regarding this inquiry.</p>
                                     </div>
@@ -530,7 +446,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="flex justify-between items-center">
                     <button type="button" id="prev-btn"
                         class="hidden px-6 py-3 border border-gray-300 text-gray-700 !rounded-button hover:bg-gray-50 transition-colors whitespace-nowrap">
@@ -590,19 +505,17 @@
     <script id="form-navigation">
         document.addEventListener('DOMContentLoaded', function () {
             let currentStep = 1;
-            const totalSteps = 4;
+            const totalSteps = 3;
             const nextBtn = document.getElementById('next-btn');
             const prevBtn = document.getElementById('prev-btn');
             const submitBtn = document.getElementById('submit-btn');
             const stepLabels = [
-                'Service Selection',
                 'Project Details',
                 'Scope & Requirements',
                 'Contact Information'
             ];
 
             const stepDescriptions = [
-                'Choose your required services',
                 'Tell us about your project',
                 'Define features and requirements',
                 'Provide your contact details'
@@ -662,15 +575,14 @@
                         return false;
                     }
                 }
-
-                if (currentStep === 1) {
-                    const selectedServices = currentSection.querySelectorAll('input[name="services"]:checked');
-                    if (selectedServices.length === 0) {
-                        alert('Please select at least one service.');
+                // Custom validation for Platform Preferences (step 2)
+                if (currentStep === 2) {
+                    const selectedPlatforms = currentSection.querySelectorAll('input[name="platforms"]:checked');
+                    if (selectedPlatforms.length === 0) {
+                        alert('Please select at least one platform in Platform Preferences.');
                         return false;
                     }
                 }
-
                 return true;
             }
 
@@ -694,33 +606,6 @@
 
             updateProgress();
             showSection(currentStep);
-        });
-    </script>
-
-    <script id="service-selection">
-        document.addEventListener('DOMContentLoaded', function () {
-            const serviceCards = document.querySelectorAll('.service-card');
-            const checkboxes = document.querySelectorAll('input[name="services"]');
-            checkboxes.forEach(checkbox => {
-                checkbox.addEventListener('change', function () {
-                    const card = this.closest('.service-card');
-                    if (this.checked) {
-                        card.classList.add('selected');
-                    } else {
-                        card.classList.remove('selected');
-                    }
-                });
-            });
-
-            serviceCards.forEach(card => {
-                card.addEventListener('click', function (e) {
-                    if (e.target.type !== 'checkbox') {
-                        const checkbox = this.querySelector('input[type="checkbox"]');
-                        checkbox.checked = !checkbox.checked;
-                        checkbox.dispatchEvent(new Event('change'));
-                    }
-                });
-            });
         });
     </script>
 
@@ -814,7 +699,7 @@
 <p class="text-gray-600 mb-6">
 Your project inquiry has been submitted successfully. We'll review your requirements and get back to you within 24 hours with a detailed proposal.
 </p>
-<a href="https://readdy.ai/home/42924d3c-f2cc-4f57-a02d-a2a50355b454/caa2e7c5-4f89-43c8-8952-bf4a9cfa2df4" data-readdy="true" class="inline-block bg-primary text-white px-8 py-3 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
+<a href="index.html" data-readdy="true" class="inline-block bg-primary text-white px-8 py-3 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
 Return to Home
 </a>
 </div>
@@ -823,6 +708,89 @@ Return to Home
                 }, 1500);
             });
         });
+    </script>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 relative">
+        <button id="close-privacy-modal" class="absolute top-4 right-4 text-gray-400 hover:text-primary text-2xl font-bold">&times;</button>
+        <h2 class="text-2xl font-bold mb-4 text-primary">Privacy Policy</h2>
+        <div class="text-gray-700 text-sm max-h-96 overflow-y-auto">
+          <p>Your privacy and safety are our top priorities. This Privacy Policy explains how we collect, use, and protect your information when you use our website and services.</p>
+          <ul class="list-disc pl-5 my-4">
+            <li>We collect only the information you provide directly (such as your name, email, and project details) through our contact and project inquiry forms.</li>
+            <li>This information is used solely to communicate with you, prepare project proposals, and deliver our services. We do not use your data for marketing or advertising purposes.</li>
+            <li>We never sell your personal information or share it with third parties for marketing or unrelated business purposes.</li>
+            <li>We implement strong security measures to protect your data. In the unlikely event of a data leak or breach on our part, we take full responsibility and will notify you promptly with details and next steps.</li>
+            <li>You may contact us at any time to request access, correction, or deletion of your data.</li>
+          </ul>
+          <p>For any privacy concerns or questions, please contact us at zaidimoahmed@gmail.com.</p>
+          <p class="mt-4 text-xs text-gray-400">Last updated: 2025</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terms of Service Modal -->
+    <div id="terms-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-8 relative">
+        <button id="close-terms-modal" class="absolute top-4 right-4 text-gray-400 hover:text-primary text-2xl font-bold">&times;</button>
+        <h2 class="text-2xl font-bold mb-4 text-primary">Terms of Service</h2>
+        <div class="text-gray-700 text-sm max-h-96 overflow-y-auto">
+          <p>By using CodeBrix, you agree to the following terms and conditions. Please read them carefully.</p>
+          <ul class="list-disc pl-5 my-4">
+            <li><strong>User Responsibilities:</strong> You agree to provide accurate information and use this website only for lawful purposes. You must not attempt to disrupt or misuse our services.</li>
+            <li><strong>Intellectual Property:</strong> All content, branding, and design on this site are the property of CodeBrix. You may not copy, reproduce, or distribute our content without permission.</li>
+            <li><strong>Limitation of Liability:</strong> While we strive to provide accurate and secure services, CodeBrix is not liable for any indirect damages or losses resulting from your use of this site, except in cases of proven negligence or data breach on our part.</li>
+            <li><strong>Communication:</strong> By submitting your information, you consent to us contacting you regarding your project or inquiry. We will not send you marketing emails without your explicit consent.</li>
+            <li><strong>Changes to Terms:</strong> We may update these terms from time to time. Significant changes will be communicated on this site. Continued use of the site means you accept the updated terms.</li>
+            <li><strong>Acceptance:</strong> By using this website, you acknowledge that you have read, understood, and agree to these terms of service.</li>
+          </ul>
+          <p>For any questions about these terms, please contact us at zaidimoahmed@gmail.com.</p>
+          <p class="mt-4 text-xs text-gray-400">Last updated: 2025</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+    // Privacy Policy Modal Logic
+    const privacyLinks = document.querySelectorAll('.privacy-link');
+    const privacyModal = document.getElementById('privacy-modal');
+    const closePrivacyModal = document.getElementById('close-privacy-modal');
+
+    privacyLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        privacyModal.classList.remove('hidden');
+      });
+    });
+    closePrivacyModal.addEventListener('click', function() {
+      privacyModal.classList.add('hidden');
+    });
+    privacyModal.addEventListener('click', function(e) {
+      if (e.target === privacyModal) {
+        privacyModal.classList.add('hidden');
+      }
+    });
+
+    // Terms of Service Modal Logic
+    const termsLinks = document.querySelectorAll('.terms-link');
+    const termsModal = document.getElementById('terms-modal');
+    const closeTermsModal = document.getElementById('close-terms-modal');
+
+    termsLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        termsModal.classList.remove('hidden');
+      });
+    });
+    closeTermsModal.addEventListener('click', function() {
+      termsModal.classList.add('hidden');
+    });
+    termsModal.addEventListener('click', function(e) {
+      if (e.target === termsModal) {
+        termsModal.classList.add('hidden');
+      }
+    });
     </script>
 
 </body>
