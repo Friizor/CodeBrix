@@ -90,12 +90,25 @@
                 <a href="project.html" class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
                     Get Started
                 </a>
-                <div class="md:hidden w-6 h-6 flex items-center justify-center">
+                <button id="mobile-menu-btn" class="md:hidden w-6 h-6 flex items-center justify-center focus:outline-none" aria-label="Open menu">
                     <i class="ri-menu-line text-xl"></i>
-                </div>
+                </button>
             </div>
         </div>
     </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-white bg-opacity-95 backdrop-blur-sm flex flex-col items-center justify-start pt-24 space-y-8 transition-transform duration-300 transform -translate-y-full md:hidden">
+        <button id="close-mobile-menu" class="absolute top-6 right-6 text-3xl text-gray-500 hover:text-primary focus:outline-none" aria-label="Close menu">
+            <i class="ri-close-line"></i>
+        </button>
+        <a href="#home" class="text-gray-900 text-xl font-semibold hover:text-primary transition-colors mobile-menu-link">Home</a>
+        <a href="#services" class="text-gray-900 text-xl font-semibold hover:text-primary transition-colors mobile-menu-link">Services</a>
+        <a href="#portfolio" class="text-gray-900 text-xl font-semibold hover:text-primary transition-colors mobile-menu-link">Portfolio</a>
+        <a href="#about" class="text-gray-900 text-xl font-semibold hover:text-primary transition-colors mobile-menu-link">About</a>
+        <a href="#contact" class="text-gray-900 text-xl font-semibold hover:text-primary transition-colors mobile-menu-link">Contact</a>
+        <a href="project.html" class="bg-primary text-white px-8 py-3 !rounded-button hover:bg-blue-600 transition-colors font-semibold whitespace-nowrap">Get Started</a>
+    </div>
 
     <section id="home" class="relative min-h-screen hero-bg flex items-center">
         <div class="absolute inset-0 bg-black/30"></div>
@@ -979,5 +992,33 @@ if (newsletterForm) {
   });
 }
     </script>
+
+    <script id="mobile-menu-toggle">
+document.addEventListener('DOMContentLoaded', function() {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeBtn = document.getElementById('close-mobile-menu');
+    const menuLinks = document.querySelectorAll('.mobile-menu-link');
+
+    function openMenu() {
+        mobileMenu.classList.remove('-translate-y-full');
+        mobileMenu.classList.add('translate-y-0');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+        mobileMenu.classList.add('-translate-y-full');
+        mobileMenu.classList.remove('translate-y-0');
+        document.body.style.overflow = '';
+    }
+    menuBtn.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+    mobileMenu.addEventListener('click', function(e) {
+        if (e.target === mobileMenu) closeMenu();
+    });
+    menuLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+});
+</script>
 </body>
 </html>
