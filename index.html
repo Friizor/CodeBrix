@@ -928,5 +928,42 @@
           }
         });
     </script>
+
+    <script>
+// Inline Thank You Message for Netlify Form
+const contactForm = document.querySelector('form[name="contact"]');
+if (contactForm) {
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(contactForm);
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Accept': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(formData).toString()
+    })
+    .then(function(response) {
+      if (response.ok) {
+        // Hide all form fields except the button
+        contactForm.querySelectorAll('input, select, textarea, .flex.items-start.mb-2, .grid.md\:grid-cols-2.gap-6, label').forEach(el => {
+          if (el !== submitButton) el.style.display = 'none';
+        });
+        submitButton.classList.remove('bg-primary', 'hover:bg-blue-600');
+        submitButton.classList.add('bg-green-600');
+        submitButton.innerHTML = '<span class="inline-flex items-center"><svg class="w-5 h-5 mr-2 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Thank you for reaching out!</span>';
+      } else {
+        submitButton.textContent = 'Something went wrong. Try again.';
+        submitButton.disabled = false;
+      }
+    })
+    .catch(function() {
+      submitButton.textContent = 'Something went wrong. Try again.';
+      submitButton.disabled = false;
+    });
+  });
+}
+</script>
 </body>
 </html>
