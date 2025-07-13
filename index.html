@@ -886,26 +886,31 @@
     </script>
 
         <script>
-// Inline Thank You Message for Netlify Form
+// Contact Form - Use traditional form submission for Netlify
 const contactForm = document.querySelector('form[name="contact"]');
 if (contactForm) {
   contactForm.addEventListener('submit', function(e) {
     e.preventDefault();
-    const formData = new FormData(contactForm);
     const submitButton = contactForm.querySelector('button[type="submit"]');
+    const originalText = submitButton.textContent;
+    
     submitButton.disabled = true;
     submitButton.textContent = 'Sending...';
     
-    // Submit to the current page URL (Netlify requirement)
-    fetch(window.location.href, {
+    // Use traditional form submission for Netlify
+    const formData = new FormData(contactForm);
+    const urlEncodedData = new URLSearchParams(formData).toString();
+    
+    fetch('/', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams(formData).toString()
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: urlEncodedData
     })
-    .then(function(response) {
-      // Netlify returns 200 for success, but also handles 302 redirects
+    .then(response => {
       if (response.ok || response.status === 302) {
-        // Hide all form fields except the button
+        // Hide form fields and show success message
         contactForm.querySelectorAll('input, select, textarea, .flex.items-start.mb-2, .grid.md\\:grid-cols-2.gap-6, label').forEach(el => {
           if (el !== submitButton) el.style.display = 'none';
         });
@@ -913,13 +918,62 @@ if (contactForm) {
         submitButton.classList.add('bg-green-600');
         submitButton.innerHTML = '<span class="inline-flex items-center"><svg class="w-5 h-5 mr-2 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Thank you for reaching out!</span>';
       } else {
-        submitButton.textContent = 'Something went wrong. Try again.';
-        submitButton.disabled = false;
+        throw new Error('Form submission failed');
       }
     })
-    .catch(function(error) {
-      console.error('Form submission error:', error);
+    .catch(error => {
+      console.error('Contact form error:', error);
       submitButton.textContent = 'Something went wrong. Try again.';
+      submitButton.disabled = false;
+    });
+  });
+}
+
+// Newsletter Form - Inline thank you message
+const newsletterForm = document.querySelector('form[name="newsletter"]');
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const submitButton = newsletterForm.querySelector('button[type="submit"]');
+    const originalText = submitButton.textContent;
+    
+    submitButton.disabled = true;
+    submitButton.textContent = 'Subscribing...';
+    
+    const formData = new FormData(newsletterForm);
+    const urlEncodedData = new URLSearchParams(formData).toString();
+    
+    fetch('/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: urlEncodedData
+    })
+    .then(response => {
+      if (response.ok || response.status === 302) {
+        // Show success message
+        submitButton.classList.remove('bg-primary', 'hover:bg-blue-600');
+        submitButton.classList.add('bg-green-600');
+        submitButton.innerHTML = '<span class="inline-flex items-center"><svg class="w-4 h-4 mr-2 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Subscribed!</span>';
+        
+        // Clear the email input
+        newsletterForm.querySelector('input[name="email"]').value = '';
+        
+        // Reset button after 3 seconds
+        setTimeout(() => {
+          submitButton.textContent = originalText;
+          submitButton.disabled = false;
+          submitButton.classList.remove('bg-green-600');
+          submitButton.classList.add('bg-primary', 'hover:bg-blue-600');
+        }, 3000);
+      } else {
+        throw new Error('Newsletter subscription failed');
+      }
+    })
+    .catch(error => {
+      console.error('Newsletter form error:', error);
+      submitButton.textContent = 'Try again';
       submitButton.disabled = false;
     });
   });
