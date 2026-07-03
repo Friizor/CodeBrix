@@ -96,7 +96,12 @@
     <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-6 py-4">
             <div class="flex items-center justify-between">
-                <div class="font-['Pacifico'] text-2xl text-primary">CodeBrix</div>
+                <!-- Left (Logo) -->
+                <div class="flex-1 flex items-center justify-start">
+                    <div class="font-['Pacifico'] text-2xl text-primary">CodeBrix</div>
+                </div>
+
+                <!-- Center (Nav Menu) -->
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="#home" class="text-gray-700 hover:text-primary transition-colors">Home</a>
                     <a href="#services" class="text-gray-700 hover:text-primary transition-colors">Services</a>
@@ -104,12 +109,13 @@
                     <a href="#about" class="text-gray-700 hover:text-primary transition-colors">About</a>
                     <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
                 </div>
-                <a href="project.html" class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
-                    Get Started
-                </a>
-                <button id="mobile-menu-btn" class="md:hidden w-6 h-6 flex items-center justify-center focus:outline-none" aria-label="Open menu">
-                    <i class="ri-menu-line text-xl"></i>
-                </button>
+
+                <!-- Right (Spacer for Desktop / Mobile Menu Button for Mobile) -->
+                <div class="flex-1 flex items-center justify-end">
+                    <button id="mobile-menu-btn" class="md:hidden w-6 h-6 flex items-center justify-center focus:outline-none" aria-label="Open menu">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
@@ -141,9 +147,6 @@
                         we deliver cutting-edge technology that drives your business forward.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="project.html" class="bg-primary text-white px-8 py-4 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap font-semibold">
-                            Start Your Project
-                        </a>
                         <a href="#portfolio" class="border-2 border-white text-white px-8 py-4 !rounded-button hover:bg-white hover:text-gray-900 transition-colors whitespace-nowrap font-semibold">
                             View Our Work
                         </a>
@@ -265,85 +268,67 @@
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
                 <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="ecommerce">
-                    <img src="https://readdy.ai/api/search-image?query=modern%20e-commerce%20website%20interface%20design%2C%20clean%20layout%2C%20product%20showcase%2C%20shopping%20cart%2C%20mobile%20responsive%20design%2C%20professional%20web%20development%20project%2C%20minimalist%20aesthetic%2C%20user-friendly%20navigation&width=400&height=300&seq=port001&orientation=landscape" 
+                    <img src="asstes/ecom.jpg" 
                          alt="E-commerce Platform" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
                         <div class="text-center text-white p-6">
                             <h3 class="text-xl font-semibold mb-2">E-commerce Platform</h3>
                             <p class="text-gray-200 mb-4">Full-stack online store with payment integration</p>
-                            <button class="bg-primary text-white px-4 py-2 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
-                                View Case Study
-                            </button>
                         </div>
                     </div>
                 </div>
 
                 <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="mobile">
-                    <img src="https://readdy.ai/api/search-image?query=mobile%20banking%20app%20interface%2C%20financial%20dashboard%2C%20clean%20UI%20design%2C%20modern%20mobile%20application%2C%20secure%20banking%20features%2C%20professional%20fintech%20design%2C%20user-friendly%20mobile%20interface&width=400&height=300&seq=port002&orientation=landscape" 
+                    <img src="asstes/bankmobil.jpg" 
                          alt="Banking Mobile App" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
                         <div class="text-center text-white p-6">
                             <h3 class="text-xl font-semibold mb-2">Banking Mobile App</h3>
                             <p class="text-gray-200 mb-4">Secure financial management application</p>
-                            <button class="bg-primary text-white px-4 py-2 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
-                                View Case Study
-                            </button>
                         </div>
                     </div>
                 </div>
 
                 <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="web">
-                    <img src="https://readdy.ai/api/search-image?query=corporate%20website%20design%2C%20business%20landing%20page%2C%20professional%20company%20website%2C%20modern%20web%20design%2C%20clean%20corporate%20identity%2C%20responsive%20business%20website%2C%20professional%20web%20development&width=400&height=300&seq=port003&orientation=landscape" 
+                    <img src="asstes/corporate.jpg" 
                          alt="Corporate Website" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
                         <div class="text-center text-white p-6">
                             <h3 class="text-xl font-semibold mb-2">Corporate Website</h3>
                             <p class="text-gray-200 mb-4">Professional business website with CMS</p>
-                            <button class="bg-primary text-white px-4 py-2 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
-                                View Case Study
-                            </button>
                         </div>
                     </div>
                 </div>
 
                 <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="mobile">
-                    <img src="https://readdy.ai/api/search-image?query=fitness%20tracking%20mobile%20app%2C%20health%20dashboard%2C%20workout%20interface%2C%20modern%20fitness%20app%20design%2C%20activity%20tracking%2C%20wellness%20application%2C%20clean%20mobile%20UI%20design&width=400&height=300&seq=port004&orientation=landscape" 
+                    <img src="asstes/fitnessapp.jpg" 
                          alt="Fitness Tracking App" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
                         <div class="text-center text-white p-6">
                             <h3 class="text-xl font-semibold mb-2">Fitness Tracking App</h3>
                             <p class="text-gray-200 mb-4">Health and wellness mobile application</p>
-                            <button class="bg-primary text-white px-4 py-2 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
-                                View Case Study
-                            </button>
                         </div>
                     </div>
                 </div>
 
                 <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="web">
-                    <img src="https://readdy.ai/api/search-image?query=real%20estate%20platform%20website%2C%20property%20listing%20interface%2C%20modern%20real%20estate%20web%20design%2C%20property%20search%20functionality%2C%20professional%20real%20estate%20website%2C%20clean%20property%20showcase&width=400&height=300&seq=port005&orientation=landscape" 
+                    <img src="asstes/realapp.jpg" 
                          alt="Real Estate Platform" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
                         <div class="text-center text-white p-6">
                             <h3 class="text-xl font-semibold mb-2">Real Estate Platform</h3>
                             <p class="text-gray-200 mb-4">Property listing and management system</p>
-                            <button class="bg-primary text-white px-4 py-2 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
-                                View Case Study
-                            </button>
                         </div>
                     </div>
                 </div>
 
                 <div class="portfolio-item group relative overflow-hidden rounded-2xl" data-category="mobile">
-                    <img src="https://readdy.ai/api/search-image?query=food%20delivery%20app%20interface%2C%20restaurant%20ordering%20system%2C%20mobile%20food%20app%20design%2C%20delivery%20tracking%2C%20modern%20food%20service%20app%2C%20clean%20mobile%20interface%20design&width=400&height=300&seq=port006&orientation=landscape" 
+                    <img src="asstes/foodapp.jpg" 
                          alt="Food Delivery App" class="w-full h-64 object-cover object-top transition-transform duration-300 group-hover:scale-105">
                     <div class="overlay absolute inset-0 bg-black/70 opacity-0 transition-opacity duration-300 flex items-center justify-center">
                         <div class="text-center text-white p-6">
                             <h3 class="text-xl font-semibold mb-2">Food Delivery App</h3>
                             <p class="text-gray-200 mb-4">Restaurant ordering and delivery platform</p>
-                            <button class="bg-primary text-white px-4 py-2 !rounded-button hover:bg-blue-600 transition-colors whitespace-nowrap">
-                                View Case Study
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -360,7 +345,7 @@
                 </p>
                 <div class="grid grid-cols-2 gap-8 justify-center">
                     <div class="text-center">
-                        <div class="stats-counter text-primary mb-2">50+</div>
+                        <div class="stats-counter text-primary mb-2">20+</div>
                         <p class="text-gray-600">Projects Completed</p>
                     </div>
                     <div class="text-center">
@@ -456,7 +441,7 @@
         </div>
     </section> -->
 
-    <section id="about" class="py-20 bg-gray-50">
+<!--     <section id="about" class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16">
                 <h2 class="text-4xl font-bold text-gray-900 mb-4">Meet Our Team</h2>
@@ -522,7 +507,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <section id="contact" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-6">
