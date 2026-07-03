@@ -91,6 +91,16 @@
             }
         }
     </style>
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // Replace with your actual EmailJS Public Key
+            emailjs.init({
+                publicKey: "YOUR_PUBLIC_KEY",
+            });
+        })();
+    </script>
 </head>
 <body class="bg-white">
     <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-100">
@@ -258,11 +268,11 @@
             </div>
             
             <div class="flex justify-center mb-12">
-                <div class="flex flex-wrap md:flex-nowrap bg-gray-100 rounded-full p-1 gap-1 md:gap-0">
-                    <button class="filter-btn px-6 py-2 rounded-full bg-primary text-white transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto" data-filter="all">Tous les Projets</button>
-                    <button class="filter-btn px-6 py-2 rounded-full text-gray-600 hover:text-primary transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto" data-filter="web">Applications Web</button>
-                    <button class="filter-btn px-6 py-2 rounded-full text-gray-600 hover:text-primary transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto" data-filter="mobile">Mobile</button>
-                    <button class="filter-btn px-6 py-2 rounded-full text-gray-600 hover:text-primary transition-colors whitespace-nowrap w-[calc(50%-2px)] md:w-auto" data-filter="ecommerce">E-commerce</button>
+                <div class="grid grid-cols-2 gap-2 w-full max-w-sm bg-gray-100/50 p-2 rounded-2xl md:flex md:flex-nowrap md:bg-gray-100 md:rounded-full md:p-1 md:gap-0 md:max-w-none md:w-auto">
+                    <button class="filter-btn px-4 py-2.5 rounded-xl bg-primary text-white transition-colors whitespace-nowrap text-sm md:px-6 md:py-2 md:rounded-full md:text-base w-full md:w-auto" data-filter="all">Tous les Projets</button>
+                    <button class="filter-btn px-4 py-2.5 rounded-xl text-gray-600 hover:text-primary transition-colors whitespace-nowrap text-sm md:px-6 md:py-2 md:rounded-full md:text-base w-full md:w-auto" data-filter="web">Applications Web</button>
+                    <button class="filter-btn px-4 py-2.5 rounded-xl text-gray-600 hover:text-primary transition-colors whitespace-nowrap text-sm md:px-6 md:py-2 md:rounded-full md:text-base w-full md:w-auto" data-filter="mobile">Mobile</button>
+                    <button class="filter-btn px-4 py-2.5 rounded-xl text-gray-600 hover:text-primary transition-colors whitespace-nowrap text-sm md:px-6 md:py-2 md:rounded-full md:text-base w-full md:w-auto" data-filter="ecommerce">E-commerce</button>
                 </div>
             </div>
 
@@ -841,43 +851,29 @@
     </script>
 
         <script>
-// Contact Form - Use traditional form submission for Netlify
+// Contact Form - Submit via EmailJS
 const contactForm = document.querySelector('form[name="contact"]');
 if (contactForm) {
   contactForm.addEventListener('submit', function(e) {
     e.preventDefault();
     const submitButton = contactForm.querySelector('button[type="submit"]');
-    const originalText = submitButton.textContent;
     
     submitButton.disabled = true;
     submitButton.textContent = 'Envoi en cours...';
     
-    // Use traditional form submission for Netlify
-    const formData = new FormData(contactForm);
-    const urlEncodedData = new URLSearchParams(formData).toString();
-    
-    fetch('/', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
-      },
-      body: urlEncodedData
-    })
+    // Send form data via EmailJS (Replace Service ID and Template ID with yours)
+    emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
     .then(response => {
-      if (response.ok || response.status === 302) {
-        // Hide form fields and show success message
-        contactForm.querySelectorAll('input, select, textarea, .flex.items-start.mb-2, .grid.md\\:grid-cols-2.gap-6, label').forEach(el => {
-          if (el !== submitButton) el.style.display = 'none';
-        });
-        submitButton.classList.remove('bg-primary', 'hover:bg-blue-600');
-        submitButton.classList.add('bg-green-600');
-        submitButton.innerHTML = '<span class="inline-flex items-center"><svg class="w-5 h-5 mr-2 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Merci de nous avoir contactés !</span>';
-      } else {
-        throw new Error("L'envoi du formulaire a échoué");
-      }
+      // Hide form fields and show success message
+      contactForm.querySelectorAll('input, select, textarea, .flex.items-start.mb-2, .grid.md\\:grid-cols-2.gap-6, label').forEach(el => {
+        if (el !== submitButton) el.style.display = 'none';
+      });
+      submitButton.classList.remove('bg-primary', 'hover:bg-blue-600');
+      submitButton.classList.add('bg-green-600');
+      submitButton.innerHTML = '<span class="inline-flex items-center"><svg class="w-5 h-5 mr-2 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Merci de nous avoir contactés !</span>';
     })
     .catch(error => {
-      console.error('Contact form error:', error);
+      console.error('EmailJS Form Submission Error:', error);
       submitButton.textContent = 'Une erreur est survenue. Veuillez réessayer.';
       submitButton.disabled = false;
     });
